@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Lírio">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>Lírio</title>
+<style>
+:root{--rosa:#f4c2d0;--card:#141214;--borda:#2a2529;--texto:#fff;--fraco:#a79ea4}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:var(--texto);font:16px/1.4 -apple-system,system-ui,sans-serif;
+  padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 90px);max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:34px;font-weight:700;color:var(--rosa)}
+h1{font-size:24px;margin-bottom:12px}h2{font-size:18px;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:16px;margin-bottom:12px}
+.fraco{color:var(--fraco);font-size:14px}
+input{width:100%;background:#000;border:1px solid var(--borda);border-radius:12px;color:#fff;font-size:16px;padding:12px;margin-top:8px}
+input:focus{outline:none;border-color:var(--rosa)}
+button{font:600 16px -apple-system,system-ui,sans-serif;border-radius:999px;padding:12px 18px;border:1px solid var(--rosa);background:none;color:var(--rosa)}
+button.cheio{background:var(--rosa);color:#000}
+button.largo{width:100%;margin-top:10px}
+button.leve{border:none;padding:8px;font-weight:500;font-size:14px}
+.linha{display:flex;align-items:center;gap:10px}.linha>.cresce{flex:1;min-width:0;overflow-wrap:anywhere}
+button.opcao{text-align:left;border-radius:12px;margin-top:6px}
+button.leve.opcao{border:1px solid var(--borda);padding:12px 18px;font-size:16px;color:#fff}
+.ex{padding:12px 0;border-top:1px solid var(--borda)}
+.ex input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--rosa);flex:none}
+.ex input.carga{width:100px}
+.barra{height:10px;background:var(--borda);border-radius:9px;overflow:hidden;margin:8px 0}
+.barra i{display:block;height:100%;background:var(--rosa)}
+.relogio{font-size:52px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.abas{display:flex;gap:8px;margin-bottom:12px}.abas button{flex:1}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;border-top:1px solid var(--borda);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:none;border-radius:0;color:var(--fraco);padding:18px}
+nav button.on{color:var(--rosa)}
+</style>
+</head>
+<body>
+<header><img src="icon-180.png" alt="" width="64" height="64"><span>Lírio</span></header>
+<main id="tela"></main>
+<nav id="nav"></nav>
+<script src="catalogo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
