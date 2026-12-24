@@ -135,17 +135,17 @@ function telaLeitura() {
 const FRASES = {
   feliz: ['Hoje você cuidou do Athos 💗', 'O Athos está todo orgulhoso de você!', 'Rabinho a mil: o Athos amou o dia de hoje.',
     'Você mandou bem, e o Athos viu tudo!', 'Athos feliz da vida. Obrigado por hoje!'],
-  ok: ['O Athos está esperando: vamos fazer algo hoje?', 'Athos sentadinho, só de olho em você 👀', 'Um treino, um estudo ou umas páginas? O Athos topa!',
+  ok: ['Oi! Vamos treinar, estudar ou ler hoje?', 'O Athos está esperando: vamos fazer algo hoje?', 'Athos sentadinho, só de olho em você 👀', 'Um treino, um estudo ou umas páginas? O Athos topa!',
     'O Athos acha que hoje vai ser um bom dia.', 'Psiu... o Athos quer ver você brilhar hoje.'],
   triste: ['O Athos está com saudades...', 'O Athos deitou e ficou te esperando.', 'Faz um tempinho que você não cuida do Athos.',
     'O Athos está meio borocoxô. Volta pra ele?', 'Só um pouquinho hoje já anima o Athos.'],
 };
 // muda a cada vez que ela abre a aba
-let frase = Math.floor(Math.random() * 5);
+let frase = Math.floor(Math.random() * 30);
 function humor() {
   const dias = [...d.treinos.map(t => t.dia), ...d.estudos.map(e => e.dia), ...d.leituras];
   const h = dias.includes(dia()) ? 'feliz' : !dias.length || dias.includes(menos(1)) ? 'ok' : 'triste';
-  return [h, FRASES[h][frase]];
+  return [h, FRASES[h][frase % FRASES[h].length]];
 }
 function telaPet() {
   const [h, fala] = humor();
@@ -167,7 +167,7 @@ function desenhar() {
 const inteiro = t => /^\d{1,5}$/.test(String(t).trim()) ? Number(t) : NaN;
 
 const acoes = {
-  aba: k => { if (k === 'pet') frase = (frase + 1 + Math.floor(Math.random() * 4)) % 5; aba = k; },
+  aba: k => { if (k === 'pet') frase += 1 + Math.floor(Math.random() * 4); aba = k; },
   sub: k => { sub = k; },
   nova: () => { grupo = ''; rascunho = { id: id(), nome: '', exercicios: [], nova: true }; },
   editar: () => { grupo = ''; rascunho = structuredClone(d.fichas.find(f => f.id === aberta)); },
