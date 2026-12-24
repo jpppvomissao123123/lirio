@@ -132,35 +132,32 @@ function telaLeitura() {
 }
 
 // pet: feliz se ela fez algo hoje, normal se foi ontem (ou ainda não começou), triste depois de 2 dias parada
-let balao = false;
 function humor() {
   const dias = [...d.treinos.map(t => t.dia), ...d.estudos.map(e => e.dia), ...d.leituras];
   if (dias.includes(dia())) return ['feliz', 'Au au! Você mandou bem hoje 💗'];
   if (!dias.length || dias.includes(menos(1))) return ['ok', 'Oi! Vamos treinar, estudar ou ler hoje?'];
   return ['triste', 'Tô com saudade... faz um tempinho que a gente não faz nada.'];
 }
-function desenharPet() {
+function telaPet() {
   const [h, fala] = humor();
-  $('#pet').hidden = !!rascunho && aba === 'treino';
-  $('#pet').innerHTML = `${balao ? `<div class="balao">${fala}</div>` : ''}<button data-a="pet" aria-label="Seu pastorzinho"><img class="${h}" src="pet-${h}.webp?2" alt="">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${10 + i * 30}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</button>`;
+  return `<h1>Pet</h1><div class="card pet"><div class="balao">${fala}</div>
+    <div class="palco"><img class="${h}" src="pet-${h}.webp?3" alt="Seu pastorzinho">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${20 + i * 28}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</div></div>`;
 }
 
 function desenhar() {
-  desenharPet();
   const f = d.fichas.find(x => x.id === aberta);
-  $('#tela').innerHTML = aba === 'treino'
+  $('#tela').innerHTML = aba === 'pet' ? telaPet() : aba === 'treino'
     ? (rascunho ? telaEditor() : f ? telaTreino(f) : telaFichas())
     : `<h1>Estudos</h1><div class="abas">${[['estudo', 'Estudo'], ['leitura', 'Leitura']].map(([k, n]) =>
       `<button class="${sub === k ? 'cheio' : ''}" data-a="sub" data-id="${k}">${n}</button>`).join('')}</div>
       ${sub === 'estudo' ? telaEstudo() : telaLeitura()}`;
-  $('#nav').innerHTML = [['treino', 'Treino'], ['estudo', 'Estudos']].map(([k, n]) =>
+  $('#nav').innerHTML = [['treino', 'Treino'], ['estudo', 'Estudos'], ['pet', 'Pet']].map(([k, n]) =>
     `<button class="${aba === k ? 'on' : ''}" data-a="aba" data-id="${k}">${n}</button>`).join('');
 }
 
 const inteiro = t => /^\d{1,5}$/.test(String(t).trim()) ? Number(t) : NaN;
 
 const acoes = {
-  pet: () => { balao = !balao; },
   aba: k => { aba = k; },
   sub: k => { sub = k; },
   nova: () => { grupo = ''; rascunho = { id: id(), nome: '', exercicios: [], nova: true }; },
