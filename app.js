@@ -160,7 +160,7 @@ function desenhar() {
     : `<h1>Estudos</h1><div class="abas">${[['estudo', 'Estudo'], ['leitura', 'Leitura']].map(([k, n]) =>
       `<button class="${sub === k ? 'cheio' : ''}" data-a="sub" data-id="${k}">${n}</button>`).join('')}</div>
       ${sub === 'estudo' ? telaEstudo() : telaLeitura()}`;
-  $('#nav').innerHTML = [['pet', 'Pet'], ['treino', 'Treino'], ['estudo', 'Estudos']].map(([k, n]) =>
+  $('#nav').innerHTML = [['pet', 'Athos'], ['treino', 'Treino'], ['estudo', 'Estudos']].map(([k, n]) =>
     `<button class="${aba === k ? 'on' : ''}" data-a="aba" data-id="${k}">${n}</button>`).join('');
 }
 
