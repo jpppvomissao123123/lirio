@@ -49,12 +49,22 @@ nav button.on{color:var(--rosa)}
 #pet{position:fixed;right:max(8px,calc(50% - 280px));bottom:calc(env(safe-area-inset-bottom) + 62px);display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
 #pet[hidden]{display:none}
 #pet button{border:none;padding:0;border-radius:0;pointer-events:auto}
-#pet img{display:block;width:92px;height:auto;animation:respira 3s ease-in-out infinite;transform-origin:bottom}
+#pet img{display:block;width:92px;height:auto;transform-origin:50% 100%}
+#pet img.feliz{animation:pulinho 2.4s ease-in-out infinite}
+#pet img.ok{animation:balanca 4s ease-in-out infinite}
+#pet img.triste{animation:suspiro 5s ease-in-out infinite}
+#pet button{position:relative}
+#pet .balao+button img{animation:festa .8s ease-out}
+#pet i{position:absolute;bottom:60%;font-style:normal;opacity:0;pointer-events:none;animation:sobe 1.4s ease-out forwards}
+@keyframes pulinho{0%,55%,100%{transform:none}62%{transform:scale(1.08,.9)}72%{transform:translateY(-16px) scale(.95,1.07)}82%{transform:scale(1.06,.93)}90%{transform:none}}
+@keyframes balanca{0%,100%{transform:none}20%{transform:rotate(-4deg)}40%{transform:none}60%{transform:scale(1.03,1.05)}80%{transform:rotate(3deg)}}
+@keyframes suspiro{0%,100%{transform:none}40%{transform:scale(1.02,1.07)}55%{transform:scale(1.04,.94)}}
+@keyframes festa{30%{transform:translateY(-22px) rotate(-7deg)}55%{transform:rotate(6deg)}75%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes sobe{20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
 #pet img.ok{width:70px}
 #pet img.triste{animation-duration:5s}
 #pet .balao{max-width:220px;background:var(--rosa);color:#000;font-weight:700;font-size:14px;border-radius:16px;padding:10px 14px;margin-bottom:6px}
-@keyframes respira{50%{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){#pet img{animation:none}}
+@media (prefers-reduced-motion:reduce){#pet img,#pet img.feliz,#pet img.ok,#pet img.triste,#pet .balao+button img{animation:none}#pet i{display:none}}
 </style>
 </head>
 <body>
