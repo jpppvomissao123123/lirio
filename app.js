@@ -1,6 +1,6 @@
 'use strict';
 const CHAVE = 'lirio';
-const vazio = () => ({ fichas: [], treinos: [], cargas: {}, marcados: {}, estudos: [], inicio: 0, acumulado: 0, meta: 120, livros: [] });
+const vazio = () => ({ fichas: [], treinos: [], cargas: {}, marcados: {}, estudos: [], inicio: 0, acumulado: 0, meta: 120, livros: [], leituras: [] });
 let d = Object.assign(vazio(), JSON.parse(localStorage.getItem(CHAVE) || '{}'));
 const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(d));
 
@@ -131,7 +131,22 @@ function telaLeitura() {
     <button class="largo" data-a="addlivro">Adicionar livro</button></div>`;
 }
 
+// pet: feliz se ela fez algo hoje, normal se foi ontem (ou ainda não começou), triste depois de 2 dias parada
+let balao = false;
+function humor() {
+  const dias = [...d.treinos.map(t => t.dia), ...d.estudos.map(e => e.dia), ...d.leituras];
+  if (dias.includes(dia())) return ['feliz', 'Au au! Você mandou bem hoje 💗'];
+  if (!dias.length || dias.includes(menos(1))) return ['ok', 'Oi! Vamos treinar, estudar ou ler hoje?'];
+  return ['triste', 'Tô com saudade... faz um tempinho que a gente não faz nada.'];
+}
+function desenharPet() {
+  const [h, fala] = humor();
+  $('#pet').hidden = !!rascunho && aba === 'treino';
+  $('#pet').innerHTML = `${balao ? `<div class="balao">${fala}</div>` : ''}<button data-a="pet" aria-label="Seu pastorzinho"><img class="${h}" src="pet-${h}.png" alt=""></button>`;
+}
+
 function desenhar() {
+  desenharPet();
   const f = d.fichas.find(x => x.id === aberta);
   $('#tela').innerHTML = aba === 'treino'
     ? (rascunho ? telaEditor() : f ? telaTreino(f) : telaFichas())
@@ -145,6 +160,7 @@ function desenhar() {
 const inteiro = t => /^\d{1,5}$/.test(String(t).trim()) ? Number(t) : NaN;
 
 const acoes = {
+  pet: () => { balao = !balao; },
   aba: k => { aba = k; },
   sub: k => { sub = k; },
   nova: () => { grupo = ''; rascunho = { id: id(), nome: '', exercicios: [], nova: true }; },
@@ -217,7 +233,9 @@ const acoes = {
     const t = prompt(`Em que página você está? (de ${l.total})`, l.pagina);
     if (t === null) return;
     const p = inteiro(t);
-    if (p <= l.total) l.pagina = p; else alert('Página inválida.');
+    if (!(p <= l.total)) return alert('Página inválida.');
+    if (p > l.pagina) d.leituras.push(dia());
+    l.pagina = p;
   },
   tirarlivro: k => { if (confirm('Apagar este livro?')) d.livros = d.livros.filter(l => l.id !== k); },
   exportar: () => {
