@@ -105,6 +105,6 @@ const acoesAgenda = {
     d.tarefas.push({ id: id(), texto, quando: $('#tquando').value, feita: false });
   },
   tirartarefa: k => { if (confirm('Apagar este afazer?')) d.tarefas = d.tarefas.filter(x => x.id !== k); },
-  fizdiaria: () => { d.diaria = { ...diaria(), feita: true }; },
+  fizdiaria: () => { d.diaria = { ...diaria(), feita: true }; d.feitos['diaria-' + dia()] = dia(); },
   trocardiaria: () => { d.diaria = { ...diaria(), trocas: 1 }; },
 };

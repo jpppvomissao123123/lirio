@@ -1,6 +1,6 @@
 'use strict';
 const CHAVE = 'lirio';
-const vazio = () => ({ fichas: [], treinos: [], cargas: {}, marcados: {}, estudos: [], inicio: 0, acumulado: 0, meta: 120, livros: [], leituras: [], semana: [], tarefas: [], diaria: {} });
+const vazio = () => ({ fichas: [], treinos: [], cargas: {}, marcados: {}, estudos: [], inicio: 0, acumulado: 0, meta: 120, livros: [], leituras: [], semana: [], tarefas: [], diaria: {}, feitos: {} });
 let d = Object.assign(vazio(), JSON.parse(localStorage.getItem(CHAVE) || '{}'));
 const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(d));
 
@@ -132,7 +132,7 @@ function telaLeitura() {
 }
 
 // pet: feliz se ela fez algo hoje, normal se foi ontem (ou ainda não começou), triste depois de 2 dias parada
-// feliz = treinou, estudou ou leu hoje: vasilhas cheias; nos outros humores elas ficam vazias
+// feliz = treinou, estudou, leu ou fez uma tarefa hoje: vasilhas cheias; nos outros humores elas ficam vazias
 const FRASES = {
   feliz: ['Hoje você cuidou da gente: barriguinha cheia! 💗', 'Nham nham! Com seu esforço de hoje o Athos e o Xuxu jantaram felizes.',
     'Ração e água fresquinha! Athos e Xuxu amam você.', 'Você mandou bem hoje, e as vasilhas estão cheinhas!',
@@ -147,7 +147,7 @@ const FRASES = {
 // muda a cada vez que ela abre a aba
 let frase = Math.floor(Math.random() * 30);
 function humor() {
-  const dias = [...d.treinos.map(t => t.dia), ...d.estudos.map(e => e.dia), ...d.leituras];
+  const dias = [...d.treinos.map(t => t.dia), ...d.estudos.map(e => e.dia), ...d.leituras, ...Object.values(d.feitos)];
   const h = dias.includes(dia()) ? 'feliz' : !dias.length || dias.includes(menos(1)) ? 'ok' : 'triste';
   return [h, FRASES[h][frase % FRASES[h].length]];
 }
@@ -287,7 +287,9 @@ document.addEventListener('input', ev => {
   if (k === 'fnome') rascunho.nome = t.value;
   if (k === 'series') rascunho.exercicios[t.dataset.i].series = t.value;
   if (k === 'carga') { d.cargas[t.dataset.id] = t.value; salvar(); }
-  if (k === 'tarefa') { d.tarefas.find(x => x.id === t.dataset.id).feita = t.checked; salvar(); desenhar(); }
+  if (k === 'tarefa') { d.tarefas.find(x => x.id === t.dataset.id).feita = t.checked;
+    if (t.checked) d.feitos[t.dataset.id] = dia(); else delete d.feitos[t.dataset.id];
+    salvar(); desenhar(); }
   if (k === 'marca') {
     if (d.marcados.dia !== dia()) d.marcados = { dia: dia() };
     d.marcados[t.dataset.id] = t.checked; salvar(); desenhar();
