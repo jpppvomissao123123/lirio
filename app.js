@@ -34,6 +34,9 @@ function telaFichas() {
     <button class="cheio" data-a="abrir" data-id="${f.id}">Treinar</button></div></div>`).join('')
     || '<div class="card fraco">Nenhuma ficha ainda. Crie a primeira.</div>'}
   <button class="largo" data-a="nova">+ Criar ficha</button>
+  <div class="card" style="margin-top:12px"><h2>Colírio 💧</h2>
+    <div class="fraco">Aviso de hora em hora, das 9h às 21h. Crie uma vez só: toque no botão, depois em "Adicionar Todos" e escolha um calendário (de preferência um novo, "Colírio").</div>
+    <a class="botao" href="colirio.ics">Criar lembretes</a></div>
   ${d.treinos.length ? `<div class="card" style="margin-top:12px"><h2>Últimos treinos</h2>${d.treinos.slice(-5).reverse()
     .map(t => `<div class="linha"><span class="cresce">${esc(t.nome)}</span><span class="fraco">${br(t.dia)}</span></div>`).join('')}</div>` : ''}
   <div class="linha" style="justify-content:center;margin-top:12px">
