@@ -1,6 +1,6 @@
 'use strict';
 const CHAVE = 'lirio';
-const vazio = () => ({ fichas: [], treinos: [], cargas: {}, marcados: {}, estudos: [], inicio: 0, acumulado: 0, meta: 120, livros: [], leituras: [] });
+const vazio = () => ({ fichas: [], treinos: [], cargas: {}, marcados: {}, estudos: [], inicio: 0, acumulado: 0, meta: 120, livros: [], leituras: [], semana: [], tarefas: [], diaria: {} });
 let d = Object.assign(vazio(), JSON.parse(localStorage.getItem(CHAVE) || '{}'));
 const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(d));
 
@@ -159,12 +159,12 @@ function telaPet() {
 
 function desenhar() {
   const f = d.fichas.find(x => x.id === aberta);
-  $('#tela').innerHTML = aba === 'pet' ? telaPet() : aba === 'treino'
+  $('#tela').innerHTML = aba === 'pet' ? telaPet() : aba === 'agenda' ? telaAgenda() : aba === 'treino'
     ? (rascunho ? telaEditor() : f ? telaTreino(f) : telaFichas())
     : `<h1>Estudos</h1><div class="abas">${[['estudo', 'Estudo'], ['leitura', 'Leitura']].map(([k, n]) =>
       `<button class="${sub === k ? 'cheio' : ''}" data-a="sub" data-id="${k}">${n}</button>`).join('')}</div>
       ${sub === 'estudo' ? telaEstudo() : telaLeitura()}`;
-  $('#nav').innerHTML = [['pet', 'Amorecos'], ['treino', 'Treino'], ['estudo', 'Estudos']].map(([k, n]) =>
+  $('#nav').innerHTML = [['pet', 'Amorecos'], ['treino', 'Treino'], ['estudo', 'Estudos'], ['agenda', 'Agenda']].map(([k, n]) =>
     `<button class="${aba === k ? 'on' : ''}" data-a="aba" data-id="${k}">${n}</button>`).join('');
 }
 
@@ -269,6 +269,8 @@ const acoes = {
   },
 };
 
+Object.assign(acoes, acoesAgenda);
+
 document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-a]');
   if (!b || b.disabled) return;
@@ -276,7 +278,7 @@ document.addEventListener('click', ev => {
   const antes = JSON.stringify([d, rascunho]);
   acoes[b.dataset.a](b.dataset.id, Number(b.dataset.i));
   salvar();
-  if (!['addex', 'addlivro'].includes(b.dataset.a) || antes !== JSON.stringify([d, rascunho])) desenhar();
+  if (!['addex', 'addlivro', 'addaula', 'addtarefa'].includes(b.dataset.a) || antes !== JSON.stringify([d, rascunho])) desenhar();
   if (b.dataset.a === 'addex') $('#enome')?.focus();
 });
 
@@ -285,6 +287,7 @@ document.addEventListener('input', ev => {
   if (k === 'fnome') rascunho.nome = t.value;
   if (k === 'series') rascunho.exercicios[t.dataset.i].series = t.value;
   if (k === 'carga') { d.cargas[t.dataset.id] = t.value; salvar(); }
+  if (k === 'tarefa') { d.tarefas.find(x => x.id === t.dataset.id).feita = t.checked; salvar(); desenhar(); }
   if (k === 'marca') {
     if (d.marcados.dia !== dia()) d.marcados = { dia: dia() };
     d.marcados[t.dataset.id] = t.checked; salvar(); desenhar();

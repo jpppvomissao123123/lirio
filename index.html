@@ -62,6 +62,19 @@ nav button.on{color:var(--rosa)}
 .palco i{position:absolute;bottom:60%;font-style:normal;font-size:28px;opacity:0;animation:sobe 1.8s ease-out infinite}
 @keyframes sobe{20%{opacity:1}100%{opacity:0;transform:translateY(-55px)}}
 @media (prefers-reduced-motion:reduce){.palco i{animation:none}}
+input[type=time],input[type=date]{color-scheme:dark;min-height:46px;-webkit-appearance:none;appearance:none}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;text-align:center;padding:10px 0;border:1px solid var(--borda);border-radius:999px;font-size:14px}
+.chips input:checked+span{background:var(--rosa);color:#000;font-weight:700;border-color:var(--rosa)}
+button.item{border:none;border-radius:0;padding:0;text-align:left;color:#fff;font-weight:500}
+button.item b{display:block}
+.hora{display:block;color:var(--rosa);font-size:14px;font-variant-numeric:tabular-nums}
+.card.hoje,.card.destaque{border-color:var(--rosa)}
+.missao{font-size:18px}
+.ex input[type=checkbox]+.cresce b{overflow-wrap:anywhere}
+.feita{opacity:.5}.feita b{text-decoration:line-through}
+.atrasada{color:#ff8a8a}
 </style>
 </head>
 <body>
@@ -69,6 +82,7 @@ nav button.on{color:var(--rosa)}
 <main id="tela"></main>
 <nav id="nav"></nav>
 <script src="catalogo.js"></script>
-<script src="app.js?v=14"></script>
+<script src="agenda.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
