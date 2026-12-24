@@ -142,7 +142,7 @@ function humor() {
 function desenharPet() {
   const [h, fala] = humor();
   $('#pet').hidden = !!rascunho && aba === 'treino';
-  $('#pet').innerHTML = `${balao ? `<div class="balao">${fala}</div>` : ''}<button data-a="pet" aria-label="Seu pastorzinho"><img class="${h}" src="pet-${h}.webp" alt="">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${10 + i * 30}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</button>`;
+  $('#pet').innerHTML = `${balao ? `<div class="balao">${fala}</div>` : ''}<button data-a="pet" aria-label="Seu pastorzinho"><img class="${h}" src="pet-${h}.webp?2" alt="">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${10 + i * 30}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</button>`;
 }
 
 function desenhar() {
