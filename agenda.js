@@ -19,6 +19,11 @@ const DIARIAS = [
   // para o namoro
   'Mande um áudio pro seu namorado dizendo algo que você ama nele', 'Mande pra ele uma música que te lembra vocês dois',
   'Relembre com ele um momento bom de vocês', 'Planejem juntos o próximo passeio',
+  'Diga pro seu namorado três coisas que você admira nele', 'Escreva um bilhetinho pra ele (vale foto do bilhete)',
+  'Mande pra ele uma foto sua fazendo careta', 'Pergunte como foi o dia dele e escute com carinho',
+  'Dê um abraço demorado nele (ou marque quando vai dar)', 'Mande um "bom dia" caprichado pro seu namorado',
+  'Escolham um filme ou série pra verem juntos', 'Faça um elogio pra ele que não seja sobre a aparência',
+  'Leve ou mande um mimo que ele gosta', 'Mande pra ele a foto de vocês que você mais gosta',
 ];
 
 /** Mesma tarefa o dia todo; [trocas] troca por outra. */
