@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Lírio">
+<meta name="apple-mobile-web-app-title" content="Suzana">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<title>Lírio</title>
+<title>Suzana</title>
 <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap">
 <style>
 :root{--rosa:#f4c2d0;--card:#141214;--borda:#2a2529;--texto:#fff;--fraco:#a79ea4}
@@ -27,7 +27,12 @@ button{font:700 16px Quicksand,-apple-system,system-ui,sans-serif;border-radius:
 button.cheio{background:var(--rosa);color:#000}
 button.largo{width:100%;margin-top:10px}
 button.leve{border:none;padding:8px;font-weight:500;font-size:14px}
-a.botao{display:block;text-align:center;text-decoration:none;margin-top:10px;font-weight:700;border-radius:999px;padding:12px 18px;border:1px solid var(--rosa);color:var(--rosa)}
+.mes{text-align:center;margin:0}.mes::first-letter{text-transform:uppercase}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:8px}
+.cal button{padding:0;aspect-ratio:1;border-color:transparent;color:#fff;font-weight:500;font-size:14px}
+.cal button.feito{background:var(--rosa);color:#000;font-weight:700}
+.cal button.sel{border:2px solid #fff}
+.cal button:disabled{opacity:.25}
 .linha{display:flex;align-items:center;gap:10px}.linha>.cresce{flex:1;min-width:0;overflow-wrap:anywhere}
 button.opcao{text-align:left;border-radius:12px;margin-top:6px}
 button.leve.opcao{border:1px solid var(--borda);padding:12px 18px;font-size:16px;color:#fff}
@@ -44,7 +49,7 @@ nav button.on{color:var(--rosa)}
 </style>
 </head>
 <body>
-<header><img src="icon-180.png" alt="" width="64" height="64"><span>Lírio</span></header>
+<header><img src="icon-180.png" alt="" width="64" height="64"><span>Suzana</span></header>
 <main id="tela"></main>
 <nav id="nav"></nav>
 <script src="catalogo.js"></script>

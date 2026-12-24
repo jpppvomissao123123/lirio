@@ -6,6 +6,8 @@ const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(d));
 
 // telas: aba treino|estudo, sub estudo|leitura, ficha aberta, rascunho em edição
 let aba = 'treino', sub = 'estudo', aberta = null, rascunho = null, grupo = '';
+// calendário: mês mostrado e dia escolhido
+let mes = new Date(new Date().getFullYear(), new Date().getMonth(), 1), escolhido = null;
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -25,6 +27,28 @@ function sequencia() {
   return n;
 }
 
+function calendario() {
+  const hoje = dia(), sel = escolhido || hoje, feitos = new Set(d.treinos.map(t => t.dia));
+  const ano = mes.getFullYear(), m = mes.getMonth();
+  const vazios = (mes.getDay() + 6) % 7, total = new Date(ano, m + 1, 0).getDate();
+  let dias = '<span></span>'.repeat(vazios);
+  for (let n = 1; n <= total; n++) {
+    const k = dia(new Date(ano, m, n));
+    dias += `<button class="${feitos.has(k) ? 'feito' : ''} ${k === sel ? 'sel' : ''}" data-a="dia" data-id="${k}" ${k > hoje ? 'disabled' : ''}>${n}</button>`;
+  }
+  const doDia = d.treinos.map((t, i) => [t, i]).filter(([t]) => t.dia === sel);
+  return `<div class="card"><div class="linha"><button class="leve" data-a="mes" data-i="-1" aria-label="Mês anterior">‹</button>
+    <h2 class="cresce mes">${mes.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</h2>
+    <button class="leve" data-a="mes" data-i="1" aria-label="Próximo mês">›</button></div>
+    <div class="cal">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map(x => `<span class="fraco">${x}</span>`).join('')}${dias}</div>
+    <h2 style="margin:14px 0 0">${sel === hoje ? 'Hoje' : 'Dia ' + br(sel)}</h2>
+    ${doDia.map(([t, i]) => `<div class="linha"><span class="cresce">✓ ${esc(t.nome)}</span><button class="leve" data-a="tirartreino" data-i="${i}" aria-label="Tirar">✕</button></div>`).join('')
+      || '<div class="fraco">Nenhum treino marcado.</div>'}
+    <div class="fraco" style="margin-top:8px">Marcar o que treinou:</div>
+    ${[...d.fichas.map(f => f.nome), 'Outro treino'].filter(n => !doDia.some(([t]) => t.nome === n))
+      .map(n => `<button class="largo" data-a="marcardia" data-id="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>`;
+}
+
 function telaFichas() {
   const semana = new Set(d.treinos.filter(t => t.dia >= segunda()).map(t => t.dia)).size;
   return `<h1>Treino</h1>
@@ -34,11 +58,7 @@ function telaFichas() {
     <button class="cheio" data-a="abrir" data-id="${f.id}">Treinar</button></div></div>`).join('')
     || '<div class="card fraco">Nenhuma ficha ainda. Crie a primeira.</div>'}
   <button class="largo" data-a="nova">+ Criar ficha</button>
-  <div class="card" style="margin-top:12px"><h2>Colírio 💧</h2>
-    <div class="fraco">Teste: um aviso só, às 22:05. Toque no botão e adicione ao calendário.</div>
-    <a class="botao" href="teste.ics">Lembrete teste 22:05</a></div>
-  ${d.treinos.length ? `<div class="card" style="margin-top:12px"><h2>Últimos treinos</h2>${d.treinos.slice(-5).reverse()
-    .map(t => `<div class="linha"><span class="cresce">${esc(t.nome)}</span><span class="fraco">${br(t.dia)}</span></div>`).join('')}</div>` : ''}
+  <div style="margin-top:12px">${calendario()}</div>
   <div class="linha" style="justify-content:center;margin-top:12px">
     <button class="leve" data-a="exportar">Fazer backup</button><button class="leve" data-a="importar">Restaurar backup</button></div>`;
 }
@@ -168,6 +188,10 @@ const acoes = {
     d.treinos.push({ dia: dia(), nome: f.nome });
     d.marcados = {}; aberta = null;
   },
+  mes: (_, i) => { mes = new Date(mes.getFullYear(), mes.getMonth() + i, 1); },
+  dia: k => { escolhido = k; },
+  marcardia: nome => { d.treinos.push({ dia: escolhido || dia(), nome }); },
+  tirartreino: (_, i) => { d.treinos.splice(i, 1); },
   play: () => {
     if (d.inicio) { d.acumulado = segundos(); d.inicio = 0; } else d.inicio = Date.now();
   },
@@ -211,7 +235,7 @@ const acoes = {
         if (!Array.isArray(novo.fichas) || !Array.isArray(novo.livros)) throw 0;
         if (!confirm('Trocar os dados atuais pelos do backup?')) return;
         d = Object.assign(vazio(), novo); salvar(); desenhar();
-      } catch { alert('Este arquivo não é um backup do Lírio.'); }
+      } catch { alert('Este arquivo não é um backup deste app.'); }
     };
     i.click();
   },
