@@ -141,7 +141,7 @@ function humor() {
 function telaPet() {
   const [h, fala] = humor();
   return `<h1>Pet</h1><div class="card pet"><div class="balao">${fala}</div>
-    <div class="palco"><img class="${h}" src="pet-${h}.webp?3" alt="Seu pastorzinho">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${20 + i * 28}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</div></div>`;
+    <div class="palco"><img class="${h}" src="pet-${h}.webp?4" alt="Seu pastorzinho">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${20 + i * 28}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</div></div>`;
 }
 
 function desenhar() {
