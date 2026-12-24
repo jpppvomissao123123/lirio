@@ -132,16 +132,25 @@ function telaLeitura() {
 }
 
 // pet: feliz se ela fez algo hoje, normal se foi ontem (ou ainda não começou), triste depois de 2 dias parada
+const FRASES = {
+  feliz: ['Hoje você cuidou do Athos 💗', 'O Athos está todo orgulhoso de você!', 'Rabinho a mil: o Athos amou o dia de hoje.',
+    'Você mandou bem, e o Athos viu tudo!', 'Athos feliz da vida. Obrigado por hoje!'],
+  ok: ['O Athos está esperando: vamos fazer algo hoje?', 'Athos sentadinho, só de olho em você 👀', 'Um treino, um estudo ou umas páginas? O Athos topa!',
+    'O Athos acha que hoje vai ser um bom dia.', 'Psiu... o Athos quer ver você brilhar hoje.'],
+  triste: ['O Athos está com saudades...', 'O Athos deitou e ficou te esperando.', 'Faz um tempinho que você não cuida do Athos.',
+    'O Athos está meio borocoxô. Volta pra ele?', 'Só um pouquinho hoje já anima o Athos.'],
+};
+// muda a cada vez que ela abre a aba
+let frase = 0;
 function humor() {
   const dias = [...d.treinos.map(t => t.dia), ...d.estudos.map(e => e.dia), ...d.leituras];
-  if (dias.includes(dia())) return ['feliz', 'Au au! Você mandou bem hoje 💗'];
-  if (!dias.length || dias.includes(menos(1))) return ['ok', 'Oi! Vamos treinar, estudar ou ler hoje?'];
-  return ['triste', 'Tô com saudade... faz um tempinho que a gente não faz nada.'];
+  const h = dias.includes(dia()) ? 'feliz' : !dias.length || dias.includes(menos(1)) ? 'ok' : 'triste';
+  return [h, FRASES[h][frase]];
 }
 function telaPet() {
   const [h, fala] = humor();
-  return `<h1>Pet</h1><div class="card pet"><div class="balao">${fala}</div>
-    <div class="palco"><img class="${h}" src="pet-${h}.webp?4" alt="Seu pastorzinho">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${20 + i * 28}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</div></div>`;
+  return `<h1>Athos</h1><div class="card pet"><div class="balao">${fala}</div>
+    <div class="palco"><img class="${h}" src="pet-${h}.webp?4" alt="Athos, seu pastorzinho">${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${20 + i * 28}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</div></div>`;
 }
 
 function desenhar() {
@@ -158,7 +167,7 @@ function desenhar() {
 const inteiro = t => /^\d{1,5}$/.test(String(t).trim()) ? Number(t) : NaN;
 
 const acoes = {
-  aba: k => { aba = k; },
+  aba: k => { if (k === 'pet') frase = (frase + 1 + Math.floor(Math.random() * 4)) % 5; aba = k; },
   sub: k => { sub = k; },
   nova: () => { grupo = ''; rascunho = { id: id(), nome: '', exercicios: [], nova: true }; },
   editar: () => { grupo = ''; rascunho = structuredClone(d.fichas.find(f => f.id === aberta)); },
