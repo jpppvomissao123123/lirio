@@ -92,7 +92,7 @@ const acoesAgenda = {
     dias.forEach(n => d.semana.push({ id: id(), titulo, dia: n, inicio, fim }));
     editando = null;
   },
-  editaraula: k => { editando = k; setTimeout(() => $('#formaula').scrollIntoView({ behavior: 'smooth' })); },
+  editaraula: k => { editando = k; setTimeout(() => $('#formaula')?.scrollIntoView({ behavior: 'smooth' })); },
   cancelar: () => { editando = null; },
   tiraraula: k => {
     if (!confirm('Apagar este horário?')) return;

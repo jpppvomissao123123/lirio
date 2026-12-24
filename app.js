@@ -297,6 +297,12 @@ document.addEventListener('input', ev => {
 });
 
 setInterval(() => { const r = $('#relogio'); if (r && d.inicio) r.textContent = relogio(segundos()); }, 500);
+// app que ficou aberto de um dia para o outro: redesenha (sem atrapalhar quem está digitando)
+let desenhado = dia();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || desenhado === dia() || rascunho) return;
+  desenhado = dia(); desenhar();
+});
 if ('serviceWorker' in navigator) {
   const sw = navigator.serviceWorker;
   // recarrega quando chega versão nova; confere de novo toda vez que o app volta pra frente
