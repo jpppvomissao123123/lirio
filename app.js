@@ -288,5 +288,18 @@ document.addEventListener('input', ev => {
 });
 
 setInterval(() => { const r = $('#relogio'); if (r && d.inicio) r.textContent = relogio(segundos()); }, 500);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  const sw = navigator.serviceWorker;
+  // recarrega quando chega versão nova; confere de novo toda vez que o app volta pra frente
+  const tinha = !!sw.controller;
+  sw.addEventListener('controllerchange', () => { if (tinha && !rascunho) location.reload(); });
+  const baixar = () => fetch('app.js', { cache: 'no-cache' }).then(r => r.text()).catch(() => '');
+  const aberto = baixar();
+  sw.register('sw.js', { updateViaCache: 'none' }).then(reg => document.addEventListener('visibilitychange', async () => {
+    if (document.hidden) return;
+    reg.update();
+    const [antes, agora] = [await aberto, await baixar()];
+    if (antes && agora && antes !== agora && !rascunho) location.reload();
+  }));
+}
 desenhar();
