@@ -2,7 +2,7 @@
 // a versão nova assume na hora, sem esperar o app ser fechado
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 self.addEventListener('install', e => (self.skipWaiting(), e.waitUntil(caches.open('lirio')
-  .then(c => c.addAll(['./', 'app.js?v=5', 'nuvem1.png', 'nuvem2.png', 'catalogo.js', 'manifest.json', 'icon-180.png', 'icon-512.png', 'pet-ok.webp?5', 'pet-feliz.webp?5', 'pet-triste.webp?5'])))));
+  .then(c => c.addAll(['./', 'app.js?v=6', 'pet2-ok.webp', 'pet2-feliz.webp', 'pet2-triste.webp', 'nuvem1.png', 'nuvem2.png', 'catalogo.js', 'manifest.json', 'icon-180.png', 'icon-512.png', 'pet-ok.webp?5', 'pet-feliz.webp?5', 'pet-triste.webp?5'])))));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => {
