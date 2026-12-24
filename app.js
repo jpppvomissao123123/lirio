@@ -132,13 +132,17 @@ function telaLeitura() {
 }
 
 // pet: feliz se ela fez algo hoje, normal se foi ontem (ou ainda não começou), triste depois de 2 dias parada
+// feliz = treinou, estudou ou leu hoje: vasilhas cheias; nos outros humores elas ficam vazias
 const FRASES = {
-  feliz: ['Hoje você cuidou do Athos e do Xuxu 💗', 'O Athos e o Xuxu estão todos orgulhosos de você!', 'Rabinhos a mil: Athos e Xuxu amaram o dia de hoje.',
-    'Você mandou bem, e os dois viram tudo!', 'Athos e Xuxu felizes da vida. Obrigado por hoje!'],
-  ok: ['Oi! Vamos treinar, estudar ou ler hoje?', 'Athos e Xuxu estão esperando: vamos fazer algo hoje?', 'Os dois só de olho em você 👀',
-    'Um treino, um estudo ou umas páginas? Athos e Xuxu topam!', 'O Xuxu acha que hoje vai ser um bom dia. O Athos concorda.', 'Psiu... Athos e Xuxu querem ver você brilhar hoje.'],
-  triste: ['Athos e Xuxu estão com saudades...', 'O Athos deitou e o Xuxu até chorou te esperando.', 'Faz um tempinho que você não cuida do Athos e do Xuxu.',
-    'Os dois estão meio borocoxôs. Volta pra eles?', 'Só um pouquinho hoje já anima o Athos e o Xuxu.'],
+  feliz: ['Hoje você cuidou da gente: barriguinha cheia! 💗', 'Nham nham! Com seu esforço de hoje o Athos e o Xuxu jantaram felizes.',
+    'Ração e água fresquinha! Athos e Xuxu amam você.', 'Você mandou bem hoje, e as vasilhas estão cheinhas!',
+    'Au au! Obrigado pela comidinha, a gente tá todo orgulhoso de você.', 'Athos e Xuxu de pancinha cheia e rabinho abanando 🐾'],
+  ok: ['Oi! Vamos treinar, estudar ou ler hoje? Nossas vasilhas estão vazias 🥺', 'Athos e Xuxu estão com fominha... bora fazer algo hoje?',
+    'Psiu... a gente tá de olho na vasilha. Falta só você!', 'Hoje você ainda não treinou nem estudou. Cadê a ração? 👀',
+    'O Xuxu já lambeu a vasilha vazia. O Athos tá esperando.', 'Um treininho ou umas páginas enchem a nossa barriguinha!'],
+  triste: ['Hoje você não treinou nem estudou... estamos com fome 🥺', 'Athos e Xuxu estão com fome e com saudades de você.',
+    'A barriguinha tá roncando... volta pra gente?', 'As vasilhas estão vazias há um tempinho. A gente te espera.',
+    'Só um pouquinho hoje já enche nosso potinho 💗', 'O Xuxu chorou olhando a vasilha. Vamos fazer algo hoje?'],
 };
 // muda a cada vez que ela abre a aba
 let frase = Math.floor(Math.random() * 30);
@@ -150,7 +154,7 @@ function humor() {
 function telaPet() {
   const [h, fala] = humor();
   return `<h1>Athos</h1><div class="card pet"><img class="nuvem" src="nuvem1.png" alt="" style="left:0;top:92px;width:92px"><img class="nuvem" src="nuvem2.png" alt="" style="right:0;top:128px;width:56px"><div class="balao">${fala}</div>
-    <div class="palco"><div class="bicho"><img class="${h}" src="pet-${h}.webp?6" alt="Athos, seu pastorzinho"></div><div class="bicho dois"><img src="pet2-${h}.webp" alt="Xuxu"></div>${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${20 + i * 28}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</div></div>`;
+    <div class="vasilhas">${(h === 'feliz' ? ['agua', 'comida'] : ['vazia', 'vazia']).map((v, i) => `<img src="vasilha-${v}.png" alt="Vasilha de ${i ? 'comida' : 'água'} ${h === 'feliz' ? 'cheia' : 'vazia'}">`).join('')}</div><div class="palco"><div class="bicho"><img class="${h}" src="pet-${h}.webp?6" alt="Athos, seu pastorzinho"></div><div class="bicho dois"><img src="pet2-${h}.webp" alt="Xuxu"></div>${h === 'feliz' ? [0, 1, 2].map(i => `<i style="left:${20 + i * 28}%;animation-delay:${i * .6}s">💗</i>`).join('') : ''}</div></div>`;
 }
 
 function desenhar() {
