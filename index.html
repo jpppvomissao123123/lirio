@@ -46,11 +46,13 @@ button.leve.opcao{border:1px solid var(--borda);padding:12px 18px;font-size:16px
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;border-top:1px solid var(--borda);padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:none;border-radius:0;color:var(--fraco);padding:18px}
 nav button.on{color:var(--rosa)}
-.pet{text-align:center}
-.pet .balao{display:inline-block;background:var(--rosa);color:#000;font-weight:700;border-radius:16px;padding:10px 14px}
-.palco{position:relative;height:340px;display:flex;align-items:flex-end;justify-content:center;margin-top:12px}
-.palco img{max-width:100%;max-height:100%;width:300px;height:auto}
-.palco img.ok{width:auto;height:100%}
+.card.pet{text-align:center;position:relative;overflow:hidden;height:460px;border:none;background:linear-gradient(to top,#20b205 140px,#62d6fd 140px)}
+.pet .balao{position:relative;z-index:1;display:inline-block;background:var(--rosa);color:#000;font-weight:700;border-radius:16px;padding:10px 14px}
+.pet .nuvem{position:absolute}
+.palco{position:absolute;left:0;right:0;bottom:45px;height:300px;display:flex;align-items:flex-end;justify-content:center}
+.palco img{width:100%;height:auto;max-height:100%;object-fit:contain;object-position:bottom}
+.palco img.ok{width:auto;height:92%}
+.palco img.triste{width:94%}
 .palco i{position:absolute;bottom:60%;font-style:normal;font-size:28px;opacity:0;animation:sobe 1.8s ease-out infinite}
 @keyframes sobe{20%{opacity:1}100%{opacity:0;transform:translateY(-55px)}}
 @media (prefers-reduced-motion:reduce){.palco i{animation:none}}
@@ -61,6 +63,6 @@ nav button.on{color:var(--rosa)}
 <main id="tela"></main>
 <nav id="nav"></nav>
 <script src="catalogo.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
