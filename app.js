@@ -4,8 +4,8 @@ const vazio = () => ({ fichas: [], treinos: [], cargas: {}, marcados: {}, estudo
 let d = Object.assign(vazio(), JSON.parse(localStorage.getItem(CHAVE) || '{}'));
 const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(d));
 
-// telas: aba treino|estudo, sub estudo|leitura, ficha aberta, rascunho em edição
-let aba = 'treino', sub = 'estudo', aberta = null, rascunho = null, grupo = '';
+// telas: aba pet|treino|estudo, sub estudo|leitura, ficha aberta, rascunho em edição
+let aba = 'pet', sub = 'estudo', aberta = null, rascunho = null, grupo = '';
 // calendário: mês mostrado e dia escolhido
 let mes = new Date(new Date().getFullYear(), new Date().getMonth(), 1), escolhido = null;
 
@@ -141,7 +141,7 @@ const FRASES = {
     'O Athos está meio borocoxô. Volta pra ele?', 'Só um pouquinho hoje já anima o Athos.'],
 };
 // muda a cada vez que ela abre a aba
-let frase = 0;
+let frase = Math.floor(Math.random() * 5);
 function humor() {
   const dias = [...d.treinos.map(t => t.dia), ...d.estudos.map(e => e.dia), ...d.leituras];
   const h = dias.includes(dia()) ? 'feliz' : !dias.length || dias.includes(menos(1)) ? 'ok' : 'triste';
@@ -160,7 +160,7 @@ function desenhar() {
     : `<h1>Estudos</h1><div class="abas">${[['estudo', 'Estudo'], ['leitura', 'Leitura']].map(([k, n]) =>
       `<button class="${sub === k ? 'cheio' : ''}" data-a="sub" data-id="${k}">${n}</button>`).join('')}</div>
       ${sub === 'estudo' ? telaEstudo() : telaLeitura()}`;
-  $('#nav').innerHTML = [['treino', 'Treino'], ['estudo', 'Estudos'], ['pet', 'Pet']].map(([k, n]) =>
+  $('#nav').innerHTML = [['pet', 'Pet'], ['treino', 'Treino'], ['estudo', 'Estudos']].map(([k, n]) =>
     `<button class="${aba === k ? 'on' : ''}" data-a="aba" data-id="${k}">${n}</button>`).join('');
 }
 
